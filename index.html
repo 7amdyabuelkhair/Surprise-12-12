@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SEMSEM 💖</title>
+<meta name="description" content="When someone means everything — I miss you every single day" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     الألوان الأساسية — الباليت الأصفر
+     ============================================================ */
+  :root {
+    --gold: #eab308;
+    --gold-deep: #a16207;
+    --gold-soft: #fef08a;
+    --cream: #fffdf0;
+    --card: #fffef6;
+    --ink: #3b3312;
+    --muted: #8a7a45;
+    --amber: #ca8a04;
+    --indigo: #6366f1;
+    --shadow: 0 18px 45px -22px rgba(161, 98, 7, .38);
+    --radius: 26px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Outfit", "Cairo", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 15% 0%, #fff3a6 0%, transparent 45%),
+      radial-gradient(circle at 85% 10%, #fffbdc 0%, transparent 40%),
+      radial-gradient(circle at 50% 100%, #ffe98a 0%, transparent 45%),
+      var(--cream);
+    overflow-x: hidden;
+  }
+
+  .page {
+    width: min(720px, 100% - 28px);
+    margin: 0 auto;
+    padding: 34px 0 90px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* القلوب الطايرة في الخلفية */
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .hearts-bg span {
+    position: absolute;
+    bottom: -60px;
+    font-size: 22px;
+    opacity: .35;
+    animation: floatUp linear infinite;
+    filter: saturate(1.15);
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg) scale(.8); opacity: 0; }
+    10%  { opacity: .4; }
+    100% { transform: translateY(-115vh) rotate(30deg) scale(1.15); opacity: 0; }
+  }
+
+  /* ============================================================
+     كارت عام
+     ============================================================ */
+  .card {
+    background: linear-gradient(180deg, var(--card), #fffbdc);
+    border: 1px solid rgba(234, 179, 8, .32);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px 26px;
+    margin-bottom: 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 100% 0%, rgba(234,179,8,.14), transparent 55%);
+    pointer-events: none;
+  }
+
+  .section-title {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 6px;
+    letter-spacing: .2px;
+    color: var(--gold-deep);
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: .95rem;
+    margin: 0 0 22px;
+    line-height: 1.7;
+  }
+
+  /* ============================================================
+     الهيدر
+     ============================================================ */
+  .header { text-align: center; padding: 44px 24px 40px; }
+  .header .ornament {
+    color: var(--gold);
+    letter-spacing: 10px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(1.9rem, 6vw, 2.9rem);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    font-weight: 700;
+    background: linear-gradient(100deg, #a16207, #eab308 45%, #fde047 60%, #a16207);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .header p {
+    margin: 0 auto;
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  /* ============================================================
+     زرار الحب + الكونفيتي
+     ============================================================ */
+  .love-wrap { text-align: center; }
+  .love-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #3b2d00;
+    padding: 18px 40px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fde047, #eab308 55%, #ca8a04);
+    box-shadow: 0 18px 35px -14px rgba(202, 138, 4, .8);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .love-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 24px 45px -16px rgba(202,138,4,.9); }
+  .love-btn:active { transform: scale(.96); }
+  .love-note {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+    min-height: 1.4em;
+  }
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+  }
+  .confetti-layer i {
+    position: absolute;
+    font-style: normal;
+    will-change: transform, opacity;
+    animation: pop 1.9s ease-out forwards;
+  }
+  @keyframes pop {
+    0%   { transform: translate(0,0) rotate(0) scale(.5); opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.15); opacity: 0; }
+  }
+
+  /* ============================================================
+     معرض الصور — بمسافات بين الصور + سحب بالإصبع
+     ============================================================ */
+  .carousel { position: relative; }
+
+  .viewport {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8%;
+    padding: 4px 8% 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .viewport::-webkit-scrollbar { display: none; }
+
+  .track { display: flex; width: 100%; gap: 22px; }
+
+  .track figure {
+    margin: 0;
+    flex: 0 0 84%;
+    max-width: 470px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #f7e9a8;
+    border: 1px solid rgba(234, 179, 8, .4);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 30px -20px rgba(161, 98, 7, .75);
+  }
+  .track img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .carousel .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(234,179,8,.5);
+    background: rgba(255,254,240,.92);
+    color: var(--gold-deep);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(4px);
+    transition: background .2s, transform .2s;
+    z-index: 3;
+  }
+  .carousel .nav:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+  .carousel .nav.prev { left: 6px; }
+  .carousel .nav.next { right: 6px; }
+
+  .dots { display: flex; justify-content: center; gap: 9px; margin-top: 14px; }
+  .dots button {
+    width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer;
+    background: #eeda8a; transition: all .25s; padding: 0;
+  }
+  .dots button.active { background: var(--amber); width: 26px; border-radius: 6px; }
+
+  /* ============================================================
+     العداد
+     ============================================================ */
+  .count-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 520px) { .count-grid { grid-template-columns: repeat(6, 1fr); } }
+  .count-cell {
+    background: #fff;
+    border: 1px solid rgba(234, 179, 8, .32);
+    border-radius: 16px;
+    padding: 14px 6px 10px;
+    text-align: center;
+    box-shadow: 0 8px 18px -14px rgba(161, 98, 7, .6);
+  }
+  .count-cell b {
+    display: block;
+    font-size: clamp(1.15rem, 4.5vw, 1.7rem);
+    font-weight: 700;
+    color: var(--gold-deep);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .count-cell span {
+    display: block;
+    margin-top: 6px;
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============================================================
+     حاسبة التوافق
+     ============================================================ */
+  .compat { display: grid; gap: 18px; }
+  .compat .fields { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 520px) { .compat .fields { grid-template-columns: 1fr auto 1fr; align-items: end; } }
+  .field label { display: block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .field input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.02rem;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(234,179,8,.4);
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(234,179,8,.16); }
+  .heart-op { text-align: center; font-size: 1.6rem; padding-bottom: 8px; }
+  .compat-btn {
+    justify-self: center;
+    border: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 1rem;
+    padding: 14px 34px; border-radius: 999px; color: #3b2d00;
+    background: linear-gradient(135deg, #fde047, #eab308 55%, #ca8a04);
+    box-shadow: 0 14px 30px -14px rgba(202,138,4,.85);
+    transition: transform .18s;
+  }
+  .compat-btn:hover { transform: translateY(-2px); }
+  .compat-result { display: none; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .compat-result.show { display: flex; animation: fadeUp .45s ease both; }
+  .ring {
+    width: 118px; height: 118px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: conic-gradient(var(--g, #eab308) calc(var(--p) * 1%), #f3ecc9 0);
+    transition: background .4s ease;
+  }
+  .ring > div {
+    width: 92px; height: 92px; border-radius: 50%;
+    background: var(--card); display: grid; place-items: center;
+    font-weight: 800; font-size: 1.5rem; color: var(--gold-deep);
+  }
+  .compat-msg { max-width: 28ch; color: var(--muted); line-height: 1.7; }
+  .compat-msg strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 1.05rem; }
+
+  /* ============================================================
+     الجواب
+     ============================================================ */
+  .letter-card { padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
+  .letter-card::before { display: none; }
+
+  .envelope {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+    aspect-ratio: 3 / 2;
+    cursor: pointer;
+    border-radius: 18px;
+    background: linear-gradient(150deg, #fde68a, #f0bf2a);
+    box-shadow: 0 26px 50px -24px rgba(161,98,7,.7);
+    transition: transform .3s ease;
+    overflow: hidden;
+  }
+  .envelope:hover { transform: translateY(-5px); }
+  .envelope .flap {
+    position: absolute; inset: 0 0 auto 0;
+    height: 62%;
+    background: linear-gradient(180deg, #fef3c7, #fcd34d);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    z-index: 2;
+    border-bottom: 1px solid rgba(161,98,7,.2);
+  }
+  .envelope .body-lines {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(30deg, transparent 49.4%, rgba(161,98,7,.16) 50%, transparent 50.6%),
+      linear-gradient(-30deg, transparent 49.4%, rgba(161,98,7,.16) 50%, transparent 50.6%);
+  }
+  .seal {
+    position: absolute; z-index: 3;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "Outfit", serif; font-weight: 700; font-size: 1.35rem; color: #fffdf2;
+    background: radial-gradient(circle at 32% 28%, #fbbf24, #b45309 60%, #7c4303);
+    box-shadow: 0 8px 16px -6px rgba(124,67,3,.75), inset 0 -3px 8px rgba(0,0,0,.25);
+    letter-spacing: .5px;
+  }
+  .envelope .hint {
+    position: absolute; z-index: 3; bottom: 14px; left: 0; right: 0;
+    text-align: center; font-size: .82rem; letter-spacing: .06em;
+    color: #7c5a00; font-weight: 700;
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+
+  .letter-paper {
+    --line: 42px;
+    display: none;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--line) - 1px), rgba(161,98,7,.16) calc(var(--line) - 1px) var(--line)),
+      linear-gradient(180deg, #fffef8, #fffbdf);
+    border: 1px solid rgba(234,179,8,.42);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 34px 30px 40px;
+    position: relative;
+    direction: rtl;
+    text-align: right;
+    font-family: "Amiri", "Cairo", serif;
+  }
+  .letter-paper.open { display: block; animation: unfold .6s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes unfold {
+    from { opacity: 0; transform: translateY(16px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  .letter-paper p {
+    font-size: 1.3rem;
+    line-height: var(--line);
+    margin: 0;
+    color: #463826;
+    text-shadow: 0 1px 0 #fffdf5;
+  }
+  .letter-paper p + p { margin-top: var(--line); }
+  .letter-paper .greeting {
+    font-size: 1.45rem; font-weight: 700; color: var(--gold-deep);
+  }
+  .letter-paper .signature {
+    margin-top: var(--line);
+    text-align: left;
+    direction: ltr;
+    font-family: "Outfit", cursive;
+    color: var(--gold-deep);
+    line-height: 1.5;
+  }
+  .letter-paper .signature .line {
+    font-family: "Amiri", serif;
+    font-size: 1.55rem;
+    color: var(--gold-deep);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .letter-paper .seal-mini {
+    position: absolute;
+    bottom: 22px;
+    right: 24px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: "Outfit", serif; font-weight: 700; color: #fffdf2;
+    background: radial-gradient(circle at 32% 28%, #fbbf24, #b45309 60%, #7c4303);
+    box-shadow: 0 6px 12px -5px rgba(124,67,3,.7);
+    transform: rotate(-8deg);
+  }
+
+  /* ============================================================
+     وضع التعديل
+     ============================================================ */
+  .edit-toggle {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 80;
+    border: 1px solid rgba(234,179,8,.55);
+    background: rgba(255,254,240,.96);
+    color: var(--gold-deep);
+    font-family: "Cairo", sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: 11px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px -12px rgba(161,98,7,.6);
+    backdrop-filter: blur(6px);
+  }
+  body.editing [data-edit] {
+    outline: 2px dashed rgba(234,179,8,.8);
+    outline-offset: 5px;
+    border-radius: 4px;
+    cursor: text;
+  }
+  body.editing [data-edit]:focus { outline-color: #b45309; }
+  .edit-badge {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 80; display: none;
+    background: #3b3312; color: #ffe98a;
+    font-family: "Cairo", sans-serif; font-size: .78rem;
+    padding: 7px 14px; border-radius: 999px;
+  }
+  body.editing .edit-badge { display: block; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============================================================
+     الموبايل
+     ============================================================ */
+  @media (max-width: 600px) {
+    .page { width: calc(100% - 20px); padding: 18px 0 96px; }
+
+    .card { padding: 22px 15px; border-radius: 22px; margin-bottom: 18px; }
+
+    .header { padding: 32px 14px 30px; }
+    .header h1 { font-size: clamp(1.6rem, 8.5vw, 2.2rem); }
+    .header p { font-size: .95rem; }
+
+    .section-title { font-size: 1.22rem; }
+    .section-sub { font-size: .87rem; margin-bottom: 16px; }
+
+    .love-btn { width: 100%; padding: 16px 20px; font-size: 1.02rem; }
+
+    .viewport { scroll-padding-inline: 5%; padding: 4px 5% 12px; }
+    .track { gap: 14px; }
+    .track figure { flex-basis: 84%; aspect-ratio: 3 / 4; border-radius: 16px; }
+    .carousel .nav { display: none; }
+
+    .count-grid { gap: 8px; }
+    .count-cell { padding: 11px 4px 8px; border-radius: 14px; }
+    .count-cell span { font-size: .58rem; letter-spacing: .07em; }
+
+    .compat .fields { grid-template-columns: 1fr; }
+    .heart-op { padding: 0; line-height: 1; }
+    .compat-btn { width: 100%; }
+    .ring { width: 104px; height: 104px; }
+    .ring > div { width: 80px; height: 80px; font-size: 1.3rem; }
+    .compat-msg { max-width: 100%; text-align: center; }
+
+    .envelope { max-width: 100%; }
+
+    .letter-paper { --line: 38px; padding: 22px 16px 72px; border-radius: 18px; }
+    .letter-paper .greeting { font-size: 1.3rem; }
+    .letter-paper p { font-size: 1.1rem; }
+    .letter-paper .signature { margin-top: var(--line); }
+    .letter-paper .signature .line { font-size: 1.35rem; }
+    .letter-paper .seal-mini { right: 16px; bottom: 16px; }
+
+    .edit-toggle { bottom: 12px; left: 12px; font-size: .78rem; padding: 9px 13px; }
+    .edit-badge {
+      bottom: 62px; width: calc(100% - 24px);
+      text-align: center; font-size: .7rem; padding: 6px 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- قلوب الخلفية (بتتولد بالجافاسكريبت) -->
+<div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<main class="page">
+
+  <!-- ================= 1) الهيدر ================= -->
+  <header class="card header reveal">
+    <div class="ornament" data-edit>✦ ✦ ✦</div>
+    <h1 data-edit>For the best girl ever 12/12</h1>
+    <p data-edit>When someone means everything - I miss you every single day</p>
+  </header>
+
+  <!-- ================= 2) زرار الحب ================= -->
+  <section class="card love-wrap reveal">
+    <button class="love-btn" id="loveBtn" data-edit>💌 I Love You! 💌</button>
+    <p class="love-note" id="loveNote" data-edit>اضغطي على الزرار وشوفي 💖</p>
+  </section>
+
+  <!-- ================= 3) معرض الصور ================= -->
+  <section class="card carousel reveal">
+    <h2 class="section-title" data-edit>First Memory</h2>
+    <p class="section-sub" data-edit>أول ذكرى ليّنا مع بعض 💞 — اسحبي الصور</p>
+
+    <div class="viewport" id="galleryViewport">
+      <div class="track" id="track">
+        <figure><img src="images/photo1.jpg" alt="Memory 1" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/photo2.jpg" alt="Memory 2" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/photo3.jpg" alt="Memory 3" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/photo4.jpg" alt="Memory 4" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/photo5.jpg" alt="Memory 5" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+    <button class="nav prev" id="prevBtn" aria-label="السابق">‹</button>
+    <button class="nav next" id="nextBtn" aria-label="التالي">›</button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- ================= 4) العداد ================= -->
+  <section class="card reveal">
+    <h2 class="section-title" data-edit>Time Together</h2>
+    <p class="section-sub" data-edit>We've been together for</p>
+    <div class="count-grid" id="countGrid">
+      <div class="count-cell"><b id="cYears">0</b><span data-edit>Years</span></div>
+      <div class="count-cell"><b id="cMonths">0</b><span data-edit>Months</span></div>
+      <div class="count-cell"><b id="cDays">0</b><span data-edit>Days</span></div>
+      <div class="count-cell"><b id="cHours">0</b><span data-edit>Hours</span></div>
+      <div class="count-cell"><b id="cMinutes">0</b><span data-edit>Minutes</span></div>
+      <div class="count-cell"><b id="cSeconds">0</b><span data-edit>Seconds</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 5) حاسبة التوافق ================= -->
+  <section class="card reveal">
+    <h2 class="section-title" data-edit>Compatibility</h2>
+    <p class="section-sub" data-edit>اكتبوا الأسماء وشوفوا نسبة التوافق 😍</p>
+
+    <div class="compat">
+      <div class="fields">
+        <div class="field">
+          <label for="yourName">Your name</label>
+          <input id="yourName" type="text" value="Hamdy" autocomplete="off" />
+        </div>
+        <div class="heart-op" aria-hidden="true">❤️</div>
+        <div class="field">
+          <label for="herName">Her name</label>
+          <input id="herName" type="text" value="SEMSEM" autocomplete="off" />
+        </div>
+      </div>
+      <button class="compat-btn" id="compatBtn">احسب نسبة الحب 💘</button>
+
+      <div class="compat-result" id="compatResult">
+        <div class="ring" id="ring" style="--p:0"><div><span id="compatPercent">0</span>%</div></div>
+        <p class="compat-msg" id="compatMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6) الجواب ================= -->
+  <section class="card letter-card reveal">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الجواب">
+      <div class="flap"></div>
+      <div class="body-lines"></div>
+      <div class="seal" data-edit>S</div>
+      <div class="hint" data-edit>Tap to open</div>
+    </div>
+
+    <article class="letter-paper" id="letterPaper">
+      <p class="greeting" data-edit>My love,</p>
+
+      <p data-edit>دي لازم اكتبها بالعربي عشان دي اللغة الي انا هعرف اعبر فيها عن مشاعري عشان اتاكد ان كل ذرة حب فيا واصلالك صح</p>
+      <p data-edit>انتي اغلى حاجة في حياتي يا سما مهما قولت معتقدش اني هعرف اوفيكي حقك</p>
+      <p data-edit>انتي علمتيني حجات كتير وخلتيني شخص احسن دا كان عشان احنا سوا ومع بعض وهنفضل سوا ومع بعض ومش هنبعد مهما ايه حصل</p>
+      <p data-edit>كل لحظة بنتكلم فيها بتبقى واحشاني كل لحظة بتمنى ان متبقاش فيديو او شات تبقي في حضني ومتخرجيش منو ابدا</p>
+      <p data-edit>قولت استغل فرصة بسيطة زي ١٢/١٢ عشان اعرفك قد ايه انا بحبك وبموت فيكي ومعرفش اعيش من غيرك يا سما ربنا يخليكي ليا يا نور عيني وميحرمنيش منك ابدا</p>
+      <p data-edit>اخر كلمة بس حابب اقولها</p>
+      <p data-edit><strong>بحبك</strong></p>
+
+      <div class="signature">
+        <span class="line" data-edit>Always yours</span>
+        <span data-edit>Hamdy</span>
+      </div>
+      <div class="seal-mini">S</div>
+    </article>
+  </section>
+
+</main>
+
+<!-- زرار وضع التعديل -->
+<button class="edit-toggle" id="editToggle">✏️ تعديل النصوص</button>
+<div class="edit-badge" id="editBadge">وضع التعديل شغال — اكتب براحتك، والتغييرات بتتحفظ تلقائي</div>
+
+<script>
+/* ================================================================
+   1) الإعدادات — أهم حتة تعدلها
+   ================================================================ */
+const CONFIG = {
+  // تاريخ بداية العلاقة (ISO). عدّله زي ما تحب
+  startDate: "2026-01-09T22:00:00Z",
+
+  // مدة عرض كل صورة في المعرض (ms)
+  slideInterval: 4500
+};
+
+/* ================================================================
+   2) القلوب الطايرة
+   ================================================================ */
+(function hearts() {
+  const wrap = document.getElementById('heartsBg');
+  const emojis = ['💖', '💛', '💛', '🤍', '💛', '💘'];
+  const n = window.innerWidth < 600 ? 9 : 16;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.textContent = emojis[i % emojis.length];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (14 + Math.random() * 20) + 'px';
+    s.style.animationDuration = (12 + Math.random() * 14) + 's';
+    s.style.animationDelay = (-Math.random() * 20) + 's';
+    wrap.appendChild(s);
+  }
+})();
+
+/* ================================================================
+   3) الكونفيتي (قلوب)
+   ================================================================ */
+(function confetti() {
+  const layer = document.getElementById('confettiLayer');
+  const btn = document.getElementById('loveBtn');
+  const note = document.getElementById('loveNote');
+  const emojis = ['💖', '💘', '💕', '💗', '❤️', '💝', '✨', '💞', '💛'];
+  const messages = [
+    'بحبك يا سما 💖',
+    'انتي كل حاجة ليا 🤍',
+    'دايماً مع بعض 💞',
+    'قلبي ليكي بس 💘'
+  ];
+
+  btn.addEventListener('click', () => {
+    const rect = btn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 42; i++) {
+      const el = document.createElement('i');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.fontSize = (14 + Math.random() * 22) + 'px';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 90 + Math.random() * 260;
+      el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      el.style.setProperty('--dy', (Math.sin(angle) * dist - 60) + 'px');
+      el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      el.style.animationDelay = (Math.random() * 0.12) + 's';
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 2300);
+    }
+
+    note.textContent = messages[Math.floor(Math.random() * messages.length)];
+  });
+})();
+
+/* ================================================================
+   4) معرض الصور (مسافات + سحب + تشغيل تلقائي)
+   ================================================================ */
+(function gallery() {
+  const track = document.getElementById('track');
+  const viewport = document.getElementById('galleryViewport');
+  const dotsWrap = document.getElementById('dots');
+  const slides = Array.from(track.children);
+  let index = 0;
+  let timer = null;
+  const interval = CONFIG.slideInterval || 4500;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'صورة رقم ' + (i + 1));
+    b.addEventListener('click', () => go(i, true));
+    dotsWrap.appendChild(b);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function step() {
+    const first = slides[0];
+    if (!first) return 1;
+    const styles = getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    return first.getBoundingClientRect().width + gap;
+  }
+
+  function paint() {
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+  }
+
+  function go(i, manual) {
+    index = (i + slides.length) % slides.length;
+    viewport.scrollTo({ left: Math.round(index * step()), behavior: 'smooth' });
+    paint();
+    if (manual) restart();
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => go(index + 1), interval);
+  }
+  function pause() { clearInterval(timer); }
+
+  // تحديث الدوتس مع السحب
+  let raf = null;
+  viewport.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const i = Math.round(viewport.scrollLeft / step());
+      if (i !== index && i >= 0 && i < slides.length) { index = i; paint(); }
+    });
+  }, { passive: true });
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(index - 1, true));
+  document.getElementById('nextBtn').addEventListener('click', () => go(index + 1, true));
+
+  // وقف تلقائي وقت التفاعل
+  ['pointerenter', 'touchstart', 'focusin'].forEach((ev) =>
+    viewport.addEventListener(ev, pause, { passive: true })
+  );
+  ['pointerleave', 'touchend', 'focusout'].forEach((ev) =>
+    viewport.addEventListener(ev, restart, { passive: true })
+  );
+
+  paint();
+  restart();
+})();
+
+/* ================================================================
+   5) العداد
+   ================================================================ */
+(function countdown() {
+  const start = new Date(CONFIG.startDate);
+  const out = {
+    y: document.getElementById('cYears'),
+    mo: document.getElementById('cMonths'),
+    d: document.getElementById('cDays'),
+    h: document.getElementById('cHours'),
+    mi: document.getElementById('cMinutes'),
+    s: document.getElementById('cSeconds')
+  };
+
+  function diff(now) {
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let days = now.getDate() - start.getDate();
+    let hours = now.getHours() - start.getHours();
+    let minutes = now.getMinutes() - start.getMinutes();
+    let seconds = now.getSeconds() - start.getSeconds();
+
+    if (seconds < 0) { seconds += 60; minutes--; }
+    if (minutes < 0) { minutes += 60; hours--; }
+    if (hours < 0) { hours += 24; days--; }
+    if (days < 0) {
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      days += prevMonth;
+      months--;
+    }
+    if (months < 0) { months += 12; years--; }
+    return { years, months, days, hours, minutes, seconds };
+  }
+
+  function tick() {
+    const d = diff(new Date());
+    out.y.textContent = d.years;
+    out.mo.textContent = d.months;
+    out.d.textContent = d.days;
+    out.h.textContent = String(d.hours).padStart(2, '0');
+    out.mi.textContent = String(d.minutes).padStart(2, '0');
+    out.s.textContent = String(d.seconds).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ================================================================
+   6) حاسبة التوافق
+   ================================================================ */
+(function compatibility() {
+  const your = document.getElementById('yourName');
+  const her = document.getElementById('herName');
+  const btn = document.getElementById('compatBtn');
+  const result = document.getElementById('compatResult');
+  const ring = document.getElementById('ring');
+  const pctEl = document.getElementById('compatPercent');
+  const msgEl = document.getElementById('compatMsg');
+
+  function hash(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return h;
+  }
+
+  function messages(p) {
+    if (p >= 95) return ['توأم أرواح 💞', 'النسبة دي مش مصادفة… انتوا لبعض.', 'Compatibility'];
+    if (p >= 85) return ['حب حقيقي 💖', 'قلوبكم ماشية على نفس النغمة.', 'Perfect Match'];
+    if (p >= 70) return ['علاقة جميلة 💕', 'فيها دفء واهتمام… كمّلوا كده.', 'Great Match'];
+    if (p >= 55) return ['فيها خير كتير 🤍', 'كل يوم مع بعض بيقرّبكم أكتر.', 'Good Match'];
+    return ['البداية دايمًا صعبة 🌱', 'الحب بيحتاج وقت… جرّبوا تانين.', 'Try Again'];
+  }
+
+  function calc() {
+    const a = your.value.trim() || 'Hamdy';
+    const b = her.value.trim() || 'SEMSEM';
+    const seed = hash(a.toLowerCase() + '&' + b.toLowerCase());
+    const percent = 55 + (seed % 45); // من 55 لـ 99
+    const [title, text, en] = messages(percent);
+
+    ring.style.setProperty('--p', 0);
+    result.classList.add('show');
+    msgEl.innerHTML = '<strong>' + title + '</strong>' + text + ' <br><span style="font-size:.78rem;opacity:.7">' + en + '</span>';
+
+    let current = 0;
+    clearInterval(calc._t);
+    calc._t = setInterval(() => {
+      current += Math.max(1, Math.round((percent - current) / 8));
+      if (current >= percent) { current = percent; clearInterval(calc._t); }
+      pctEl.textContent = current;
+      ring.style.setProperty('--p', current);
+    }, 24);
+  }
+
+  btn.addEventListener('click', calc);
+  [your, her].forEach((inp) => inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') calc();
+  }));
+})();
+
+/* ================================================================
+   7) الجواب
+   ================================================================ */
+(function letter() {
+  const env = document.getElementById('envelope');
+  const paper = document.getElementById('letterPaper');
+
+  function open() {
+    env.style.transition = 'opacity .35s ease, transform .35s ease';
+    env.style.opacity = '0';
+    env.style.transform = 'scale(.94)';
+    setTimeout(() => {
+      env.style.display = 'none';
+      paper.classList.add('open');
+      paper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+  }
+  env.addEventListener('click', open);
+  env.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+})();
+
+/* ================================================================
+   8) وضع التعديل + الحفظ التلقائي
+   ================================================================ */
+(function editor() {
+  const KEY = 'semsem-page-edits-v1';
+  const btn = document.getElementById('editToggle');
+  let editing = false;
+
+  const items = () => Array.from(document.querySelectorAll('[data-edit]'));
+
+  function keyFor(el, i) {
+    return el.id || ('idx-' + i);
+  }
+
+  function load() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    items().forEach((el, i) => {
+      const v = saved[keyFor(el, i)];
+      if (typeof v === 'string') el.textContent = v;
+    });
+  }
+
+  function save() {
+    const data = {};
+    items().forEach((el, i) => { data[keyFor(el, i)] = el.textContent; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  btn.addEventListener('click', () => {
+    editing = !editing;
+    document.body.classList.toggle('editing', editing);
+    items().forEach((el) => {
+      el.contentEditable = editing ? 'true' : 'false';
+      el.spellcheck = false;
+    });
+    btn.textContent = editing ? '✅ حفظ وإغلاق' : '✏️ تعديل النصوص';
+    if (!editing) save();
+    else items()[0] && items()[0].focus({ preventScroll: true });
+  });
+
+  document.addEventListener('input', () => {
+    if (!editing) return;
+    clearTimeout(editor._t);
+    editor._t = setTimeout(save, 600);
+  });
+
+  // إعادة الضبط: دوس دبل كليك على الزرار
+  btn.addEventListener('dblclick', () => {
+    if (!confirm('ترجع كل النصوص لأصلها؟')) return;
+    localStorage.removeItem(KEY);
+    location.reload();
+  });
+
+  load();
+})();
+
+/* ================================================================
+   9) ظهور ناعم للأقسام
+   ================================================================ */
+(function reveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
